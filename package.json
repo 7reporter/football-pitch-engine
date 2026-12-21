@@ -1,0 +1,13 @@
+{
+  "name": "football-pitch-engine",
+  "version": "0.1.0",
+  "description": "Dependency-free football pitch rendering and tactical animation",
+  "type": "module",
+  "license": "MIT",
+  "exports": {".": {"types":"./src/index.d.ts","import":"./src/index.js"}},
+  "types": "./src/index.d.ts",
+  "files": ["src","README.md","LICENSE"],
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test", "demo": "node demo/server.mjs"},
+  "keywords":["football","soccer","canvas","tactics","analytics","pitch"]
+}
