@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+const read=name=>fs.readFile(new URL(name,import.meta.url),'utf8');
+const [html,source,app]=await Promise.all([read('./index.html'),read('../src/index.js'),read('./app.js')]);
+const library=source.replace(/^export (const|function|class) /gm,'$1 ');
+const demo=app.replace(/^import[^\n]+\n/,'');
+const script=library+'\n'+demo;
+if(/<\/script/i.test(script))throw Error('Cannot inline a script end tag');
+const result=html.replace('<script type="module" src="./app.js"></script>','<script type="module">\n'+script+'\n</script>');
+await fs.writeFile(new URL('./standalone.html',import.meta.url),result);
+console.log('Built demo/standalone.html');
